@@ -1,0 +1,11 @@
+*.out
+*.~cw
+*.~swp
+*.swp
+*.un~
+*.un
+*.swm
+*.swn
+*.o
+*.so
+*.a
