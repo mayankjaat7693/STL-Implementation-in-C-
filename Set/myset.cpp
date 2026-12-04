@@ -204,7 +204,7 @@ t=t->left;
 
 void avl_set::avl_set_iterator::operator++(int)
 {
-if(this->stk.empty())return;
+if(this->stk.empty())throw runtime_error("iterator is at end");
 avl_set_node *t;
 t=this->stk.top();
 t=t->right;

@@ -22,8 +22,8 @@ friend class avl_set;
 };
 // private member of avl_set
 avl_set_node *root;
-size_t node_count;
-size_t get_height(avl_set_node *t);
+int node_count;
+int get_height(avl_set_node *t);
 void copy_tree(avl_set_node *root);
 void balance_it(stack<avl_set_node *>&stk);
 void _clear(avl_set_node *t);
@@ -33,16 +33,13 @@ class iterator_avl_set
 private :
 stack<avl_set_node *>stk;
 public :
-// Constructor of iterator 
-iterator_avl_set();
-
 // Access operator
 int& operator*();
 int operator->();
 
 // Increament operator
 void operator++();
-iterator_avl_set operator++(int);
+void operator++(int);
 
 // Compare operator
 bool operator==(const iterator_avl_set&other)const;
@@ -67,7 +64,7 @@ avl_set& operator=(initializer_list<int>list);
 
 // Capacity
 bool empty();
-size_t size();
+int size();
 
 // Modifiers 
 void insert(int element);

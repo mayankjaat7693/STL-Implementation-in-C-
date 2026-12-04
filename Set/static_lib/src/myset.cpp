@@ -4,131 +4,68 @@
 avl_set::avl_set_node::avl_set_node(int element)
 {
 this->element=element;
-this->right=nullptr;
 this->left=nullptr;
-}
-
-// Constructor of iterator 
-avl_set::iterator_avl_set::iterator_avl_set()
-{
-
-}
-
-// Access operator
-int& avl_set::iterator_avl_set::operator*()
-{
-if(this->stk.empty())throw new runtime_error("iterator is it end");
-return this->stk.top()->element;
-}
-
-int avl_set::iterator_avl_set::operator->()
-{
-if(this->stk.empty())throw new  runtime_error("iterator is it end");
-return this->stk.top()->element;
-}
-
-// Increament operator
-void avl_set::iterator_avl_set::operator++()
-{
-//if(this->stk.empty())throw runtime_error("iterator is it end");
-if(this->stk.empty())return;
-avl_set_node *t;
-t=this->stk.top();
-this->stk.pop();
-t=t->right;
-while(t)
-{
-this->stk.push(t);
-t=t->left;
-}
-}
-
-avl_set::iterator_avl_set avl_set::iterator_avl_set::operator++(int)
-{
-//if(this->stk.empty())throw runtime_error("iterator is it end");
-iterator_avl_set iter;
-if(this->stk.empty())return iter;
-iter=*this;
-avl_set_node *t;
-t=this->stk.top();
-this->stk.pop();
-t=t->right;
-while(t)
-{
-this->stk.push(t);
-t=t->left;
-}
-return iter;
-}
-
-// Compare operator
-bool avl_set::iterator_avl_set::operator==(const iterator_avl_set&other)const
-{
-if(this->stk.empty() && other.stk.empty())return true;
-return this->stk.top()==other.stk.top();
-}
-
-bool avl_set::iterator_avl_set::operator!=(const iterator_avl_set&other)const
-{
-if(this->stk.empty() && other.stk.empty())return true;
-return !(*this==other);
+this->right=nullptr;
 }
 
 // private member of avl_set
-size_t avl_set::get_height(avl_set_node *t)
+int avl_set::get_height(avl_set_node *t)
 {
 if(!t)return 0;
-size_t left_height=get_height(t->left);
-size_t right_height=get_height(t->right);
+int left_height=get_height(t->left);
+int right_height=get_height(t->right);
 if(left_height>right_height)return left_height+1;
 else return right_height+1;
 }
 
 void avl_set::copy_tree(avl_set_node *root)
 {
-if(!root)return;
-avl_set_node   *cq,*oq;
-size_t how_many_added=1;
-size_t counter;
-queue<avl_set_node *>c_que;
-queue<avl_set_node *>o_que;
+if(!root)
+{
+this->root=nullptr;
+return;
+}
+avl_set_node *oque,*cque;
+queue<avl_set_node*>c_que;
+queue<avl_set_node*>o_que;
+int how_many_added,x,i;
+how_many_added=1;
 o_que.push(root);
 this->root=new avl_set_node(root->element);
-cq=this->root;
-c_que.push(cq);
-while(1)
+c_que.push(this->root);
+while(!o_que.empty())
 {
-counter=0;
-for(int i=1;i<=how_many_added;++i)
+x=0;
+for(i=1;i<=how_many_added;++i)
 {
-oq=o_que.front();
+oque=o_que.front();
+cque=c_que.front();
 o_que.pop();
-cq=c_que.front();
 c_que.pop();
-if(oq->left)
+if(oque->left)
 {
-cq->left=new avl_set_node(oq->left->element);
-c_que.push(cq);
-o_que.push(oq);
-++counter;
+cque->left=new avl_set_node(oque->left->element);
+o_que.push(oque->left);
+c_que.push(cque->left);
+++x;
 }
-if(cq->right)
+if(oque->right)
 {
-cq->right=new avl_set_node(oq->right->element);
-c_que.push(cq);
-o_que.push(oq);
-++counter;
+cque->right=new avl_set_node(oque->right->element);
+o_que.push(oque->right);
+c_que.push(cque->right);
+++x;
 }
 }
-how_many_added=counter;
+how_many_added=x;
 }
 }
 
 void avl_set::balance_it(stack<avl_set_node *>&stk)
 {
 if(stk.empty())return;
-avl_set_node *t,*p,*parent,**ptr2ptr,*right_child,*left_child;
-size_t left_height,right_height,diff;
+avl_set_node *t,*p,*j,*p1,*p2,**ptr2ptr,*right_child,*left_child;
+int left_height,right_height,diff;
 while(!stk.empty())
 {
 t=stk.top();
@@ -138,12 +75,13 @@ right_height=get_height(t->right);
 diff=left_height-right_height;
 if(diff>=-1 && diff<=1)continue;
 if(stk.empty())ptr2ptr=&(this->root);
-else 
+else
 {
-parent=stk.top();
-if(parent->left==t)ptr2ptr=&(parent->left);
-else ptr2ptr=&(parent->right);
+j=stk.top();
+if(j->left==t)ptr2ptr=&(j->left);
+else ptr2ptr=&(j->right);
 }
+
 if(right_height>left_height)
 {
 right_child=t->right;
@@ -179,32 +117,85 @@ left_child->right=t;
 
 void avl_set::_clear(avl_set_node *t)
 {
-if(!t)return;
-queue<avl_set_node *>que;
-size_t how_many_added=1;
-size_t x;
-que.push(t);
+if(!root)return;
+int how_many_added=1;
+int counter,i;
+queue<avl_set_node*>que;
+que.push(root);
 while(!que.empty())
 {
-x=0;
-for(int i=1;i<=how_many_added;++i)
+counter=0;
+for(i=1;i<=how_many_added;++i)
 {
 t=que.front();
 que.pop();
 if(t->left)
 {
 que.push(t->left);
-++x;
+++counter;
 }
 if(t->right)
 {
 que.push(t->right);
-++x;
-}
+++counter;
 }
 delete t;
-how_many_added=x;
 }
+how_many_added=counter;
+}
+}
+
+// Access operator
+int& avl_set::iterator_avl_set::operator*()
+{
+if(stk.empty())throw runtime_error("iterator is at end");
+return stk.top()->element;
+}
+
+int avl_set::iterator_avl_set::operator->()
+{
+if(stk.empty())throw runtime_error("iterator is at end");
+return stk.top()->element;
+}
+
+// Increament operator
+void avl_set::iterator_avl_set::operator++()
+{
+if(stk.empty())throw runtime_error("iterator is at end");
+avl_set_node *t;
+t=stk.top();
+stk.pop();
+t=t->right;
+while(t)
+{
+stk.push(t);
+t=t->left;
+}
+}
+
+void avl_set::iterator_avl_set::operator++(int)
+{
+if(stk.empty())throw runtime_error("iterator is at end");
+avl_set_node *t;
+t=stk.top();
+stk.pop();
+t=t->right;
+while(t)
+{
+stk.push(t);
+t=t->left;
+}
+}
+
+// Compare operator
+bool avl_set::iterator_avl_set::operator==(const iterator_avl_set&other)const
+{
+return this->stk.size()==other.stk.size();
+}
+
+bool avl_set::iterator_avl_set::operator!=(const iterator_avl_set&other)const
+{
+return this->stk.size()!=other.stk.size();
 }
 
 // Constructor of avl_set class
@@ -218,18 +209,24 @@ avl_set::avl_set(const avl_set&other)
 {
 this->root=nullptr;
 this->node_count=0;
-this->node_count=other.node_count;
+if(other.root)
+{
 this->copy_tree(other.root);
+this->node_count=other.node_count;
+}
 }
 
 avl_set::avl_set(avl_set&&other)
 {
-this->root=other.root;
+this->root=nullptr;
+this->node_count=0;
+if(other.root)
+{
+this->copy_tree(other.root);
 this->node_count=other.node_count;
-other.root=nullptr;
-other.node_count=0;
+other.clear();
 }
-
+}
 avl_set::avl_set(initializer_list<int>list)
 {
 this->root=nullptr;
@@ -249,48 +246,42 @@ this->clear();
 // Assignment Operators
 avl_set& avl_set::operator=(const avl_set&other)
 {
-if(!this->root && other.root)return *this;
-if(!other.root)
-{
-this->root=nullptr;
-this->node_count=0;
-return *this;
-}
+if(!this->root && !other.root)return *this;
 if(!this->root)
 {
-this->root=nullptr;
-this->node_count=0;
 this->copy_tree(other.root);
 this->node_count=other.node_count;
+return *this;
+}
+if(!other.root)
+{
+this->clear();
 return *this;
 }
 this->clear();
-this->node_count=other.node_count;
 this->copy_tree(other.root);
+this->node_count=other.node_count;
 return *this;
 }
-
 
 avl_set& avl_set::operator=(avl_set&&other)
 {
-if(this->root && other.root)return *this;
-if(!other.root)
-{
-this->root=nullptr;
-this->node_count=0;
-return *this;
-}
+if(!this->root && !other.root)return *this;
 if(!this->root)
 {
-this->root=other.root;
+this->copy_tree(other.root);
 this->node_count=other.node_count;
-other.root=nullptr;
-other.node_count=0;
+other.clear();
 return *this;
 }
+if(!other.root)
+{
 this->clear();
-this->node_count=other.node_count;
+return *this;
+}
 this->copy_tree(other.root);
+this->node_count=other.node_count;
+other.clear();
 return *this;
 }
 
@@ -300,17 +291,24 @@ if(!this->root && list.size()<=0)return *this;
 if(!this->root)
 {
 for(auto n:list)this->insert(n);
+return *this;
 }
+if(list.size()<=0)
+{
+this->clear();
+return *this;
+}
+for(auto n:list)this->insert(n);
 return *this;
 }
 
 // Capacity
 bool avl_set::empty()
 {
-return this->node_count==0;
+return (this->node_count==0 && !this->root);
 }
 
-size_t avl_set::size()
+int avl_set::size()
 {
 return this->node_count;
 }
@@ -318,8 +316,14 @@ return this->node_count;
 // Modifiers 
 void avl_set::insert(int element)
 {
-stack<avl_set_node *>stk;
 avl_set_node *t,*j,*p;
+stack<avl_set_node*>stk;
+if(!this->root)
+{
+this->root=new avl_set_node(element);
+++this->node_count;
+return;
+}
 t=this->root;
 while(t)
 {
@@ -331,26 +335,22 @@ else t=t->right;
 }
 p=new avl_set_node(element);
 ++this->node_count;
-if(!this->root)this->root=p;
-else
-{
-if(j->left==t)j->left=p;
-else j->right=p;
-}
+if(j->element<element)j->right=p;
+else j->left=p;
 this->balance_it(stk);
 }
 
 void avl_set::erase(int element)
 {
 if(!this->root)return;
-avl_set_node *t,*j,**ptr2ptr,*parent,*p1,*p2;
+avl_set_node *t,*j,**ptr2ptr,*p1,*p2;
 stack<avl_set_node*>stk;
 t=this->root;
 while(t)
 {
 if(t->element==element)break;
-j=t;
 stk.push(t);
+j=t;
 if(t->element>element)t=t->left;
 else t=t->right;
 }
@@ -360,56 +360,71 @@ while(!stk.empty())stk.pop();
 return;
 }
 if(t==this->root)ptr2ptr=&(this->root);
-else 
+else
 {
-if(j->right==t)ptr2ptr=&(j->right);
-else ptr2ptr=&(j->left);
+if(t==j->left)ptr2ptr=&(j->left);
+else ptr2ptr=&(j->right);
 }
-if(t->right)
+if(t->left==t->right)
+{
+*ptr2ptr=nullptr;
+--this->node_count;
+balance_it(stk);
+return;
+}
+
+stack<avl_set_node*>tmpstk;
+
+if(t->right)    // successor
 {
 p1=t->right;
 while(p1->left)
 {
+tmpstk.push(p1);
 p2=p1;
 p1=p1->left;
 }
 if(p1==t->right)
 {
 p1->left=t->left;
-*ptr2ptr=p1;
 }
 else
 {
 p2->left=p1->right;
 p1->right=t->right;
 p1->left=t->left;
-*ptr2ptr=p1;
 }
 }
 else
 {
 p1=t->left;
-while(t->right)
+while(p1->right)
 {
+tmpstk.push(p1);
 p2=p1;
 p1=p1->right;
 }
 if(p1==t->left)
 {
 p1->right=t->right;
-*ptr2ptr=p1;
 }
 else
 {
 p2->right=p1->left;
+p1->right=t->right;
 p1->left=t->left;
-p1->right=p1->right;
+}
+}
 *ptr2ptr=p1;
-}
-}
---this->node_count;
 delete t;
-this->balance_it(stk);
+--this->node_count;
+stk.push(p1);
+while(!tmpstk.empty())
+{
+stk.push(tmpstk.top());
+tmpstk.pop();
+}
+balance_it(stk);
 }
 
 void avl_set::clear()
@@ -428,8 +443,8 @@ t=this->root;
 while(t)
 {
 if(t->element==element)return true;
-if(t->element<element)t=t->right;
-else t=t->left;
+if(t->element>element)t=t->left;
+else t=t->right;
 }
 return false;
 }
@@ -442,8 +457,8 @@ t=this->root;
 while(t)
 {
 if(t->element==element)return 1;
-if(t->element<element)t=t->right;
-else t=t->left;
+if(t->element>element)t=t->left;
+else t=t->right;
 }
 return 0;
 }
@@ -456,8 +471,8 @@ t=this->root;
 while(t)
 {
 if(t->element==element)return true;
-if(t->element<element)t=t->right;
-else t=t->left;
+if(t->element>element)t=t->left;
+else t=t->right;
 }
 return false;
 }
@@ -486,31 +501,32 @@ return iter;
 void avl_set::level_order_traversal()
 {
 if(!this->root)return;
-queue<avl_set_node*>que;
 avl_set_node *t;
-size_t how_many_added=1;
-size_t x;
+int how_many_added=1;
+int counter,i;
+queue<avl_set_node*>que;
 que.push(this->root);
 while(!que.empty())
 {
-x=0;
-for(int i=1;i<=how_many_added;++i)
+counter=0;
+for(i=1;i<=how_many_added;++i)
 {
 t=que.front();
 que.pop();
-cout<<"  "<<t->element<<"   ";
+cout<<" "<<t->element<<" ";
 if(t->left)
 {
 que.push(t->left);
-++x;
+++counter;
 }
 if(t->right)
 {
 que.push(t->right);
-++x;
+++counter;
 }
 }
-how_many_added=x;
-cout<<"\n";
+how_many_added=counter;
+cout<<endl;
 }
 }
+
