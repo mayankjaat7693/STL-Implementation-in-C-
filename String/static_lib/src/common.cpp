@@ -1,3 +1,4 @@
+#include<common.h>
 #include<str.h>
 ostream& operator<<(ostream& jj,str&mm)
 {

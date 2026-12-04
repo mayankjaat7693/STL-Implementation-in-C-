@@ -1,4 +1,5 @@
 #include<vec.h>
+#include<vec_iterator.h>
 // Constructors
 vec::vec()                                    // Defualt Constructor
 {

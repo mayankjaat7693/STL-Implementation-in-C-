@@ -1,12 +1,6 @@
 #include<myset.h>
-
-// Constructor of avl_set_node 
-avl_set::avl_set_node::avl_set_node(int element)
-{
-this->element=element;
-this->left=nullptr;
-this->right=nullptr;
-}
+#include<set_iterator.h>
+#include<set_node.h>
 
 // private member of avl_set
 int avl_set::get_height(avl_set_node *t)
@@ -143,59 +137,6 @@ delete t;
 }
 how_many_added=counter;
 }
-}
-
-// Access operator
-int& avl_set::iterator_avl_set::operator*()
-{
-if(stk.empty())throw runtime_error("iterator is at end");
-return stk.top()->element;
-}
-
-int avl_set::iterator_avl_set::operator->()
-{
-if(stk.empty())throw runtime_error("iterator is at end");
-return stk.top()->element;
-}
-
-// Increament operator
-void avl_set::iterator_avl_set::operator++()
-{
-if(stk.empty())throw runtime_error("iterator is at end");
-avl_set_node *t;
-t=stk.top();
-stk.pop();
-t=t->right;
-while(t)
-{
-stk.push(t);
-t=t->left;
-}
-}
-
-void avl_set::iterator_avl_set::operator++(int)
-{
-if(stk.empty())throw runtime_error("iterator is at end");
-avl_set_node *t;
-t=stk.top();
-stk.pop();
-t=t->right;
-while(t)
-{
-stk.push(t);
-t=t->left;
-}
-}
-
-// Compare operator
-bool avl_set::iterator_avl_set::operator==(const iterator_avl_set&other)const
-{
-return this->stk.size()==other.stk.size();
-}
-
-bool avl_set::iterator_avl_set::operator!=(const iterator_avl_set&other)const
-{
-return this->stk.size()!=other.stk.size();
 }
 
 // Constructor of avl_set class
@@ -478,9 +419,9 @@ return false;
 }
 
 // Iterators 
-avl_set::iterator_avl_set avl_set::begin()
+avl_set_iterator avl_set::begin()
 {
-iterator_avl_set iter;
+avl_set_iterator iter;
 if(!this->root)return iter;
 avl_set_node *t;
 t=this->root;
@@ -492,9 +433,9 @@ t=t->left;
 return iter;
 }
 
-avl_set::iterator_avl_set avl_set::end()
+avl_set_iterator avl_set::end()
 {
-iterator_avl_set iter;
+avl_set_iterator iter;
 return iter;
 }
 

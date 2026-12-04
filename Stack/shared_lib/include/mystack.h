@@ -2,27 +2,12 @@
 #define __MYSTACK__
 #include<iostream>
 #include<cstdint>
+#include<stk_iterator.h>
 using namespace std;
 
+class stk_iterator;
 class stk
 {
-class stk_iterator
-{
-int index;
-stk *_stk;
-public:
-// iterators constructor 
-stk_iterator();
-stk_iterator(stk* _stk,int index);
-
-// Operator overloading
-int& operator*();                                          // Access operator
-int& operator->();                                         // Access operator
-void operator++();                                         // Prefix-Increament operator
-void operator++(int);                                      // postfix-Increament operator
-bool operator==(const stk_iterator&other)const;            // iterator equality compare
-bool operator!=(const stk_iterator&other)const;            // iterator inequality compare
-};
 private :
 size_t cp;
 size_t sz;
@@ -72,7 +57,7 @@ stk_iterator end();                // Iterator end
 
 void clear();                     // Clear stack
 void reserve(size_t cp);          // Reserve Memory
+friend class stk_iterator;
 };
-
 
 #endif

@@ -1,4 +1,5 @@
 #include<str.h>
+#include<str_iterator.h>
 str::str()                                 // Default constructor 
 {
 this->ptr=nullptr;

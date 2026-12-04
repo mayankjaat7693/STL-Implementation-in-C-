@@ -4,22 +4,14 @@
 #include<cstdint>
 #include<stack>
 #include<queue>
+#include<set_iterator.h>
+#include<set_node.h>
 using namespace std;
+class avl_set_node;
+class avl_set_iterator;
 class avl_set
 {
 private :
-class avl_set_node
-{
-private :
-int element;
-avl_set_node *left;
-avl_set_node *right;
-public:
-// Constructor of avl_set_node 
-avl_set_node(int element);          
-friend class iterator_avl_set;
-friend class avl_set;
-};
 // private member of avl_set
 avl_set_node *root;
 int node_count;
@@ -28,26 +20,6 @@ void copy_tree(avl_set_node *root);
 void balance_it(stack<avl_set_node *>&stk);
 void _clear(avl_set_node *t);
 public:
-class iterator_avl_set
-{
-private :
-stack<avl_set_node *>stk;
-public :
-// Access operator
-int& operator*();
-int operator->();
-
-// Increament operator
-void operator++();
-void operator++(int);
-
-// Compare operator
-bool operator==(const iterator_avl_set&other)const;
-bool operator!=(const iterator_avl_set&other)const;
-friend class avl_set_node;
-friend class avl_set;
-};
-
 // Constructor of avl_set class
 avl_set();
 avl_set(const avl_set&other);
@@ -77,8 +49,8 @@ int count(int element);
 bool contains(int element);
  
 // Iterators 
-iterator_avl_set begin();
-iterator_avl_set end();
+avl_set_iterator begin();
+avl_set_iterator end();
 void level_order_traversal();
 };
 #endif

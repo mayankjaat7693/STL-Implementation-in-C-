@@ -2,43 +2,15 @@
 #define __MYLIST__
 #include<iostream>
 #include<cstdint>
+#include<list_node.h>
+#include<list_iterator.h>
 using namespace std;
+class list_iterator;
+class list_node;
 class list
 {
 private :
-class list_node
-{
-private :
-int *element;
-list_node *next;
-public:
-list_node();
-list_node(int element);
-friend class list_iterator;
-friend class list;
-};
 
-class list_iterator
-{
-private :
-list_node *_list;
-size_t index;
-public :
-// Constructors
-list_iterator(list_node *_list,size_t index);
-
-// Access operators
-int& operator*();
-int& operator->();
-
-// Increament/Decreament operators
-void operator++();
-void operator++(int);
-// Compare Operators
-bool operator==(const list_iterator&other) const;
-bool operator!=(const list_iterator&other) const;
-friend class list;
-};
 int faltu;
 size_t count;
 list_node *head;
@@ -84,6 +56,9 @@ void push_back(int element);
 void pop_back();
 void resize(size_t count);
 void resize(size_t count,int element);
+
+friend class list_node;
+friend class list_iterator;
 };
 
 #endif

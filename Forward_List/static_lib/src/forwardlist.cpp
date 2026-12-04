@@ -228,12 +228,12 @@ return *t->element;
 }
 
 // Iterators
-list::list_iterator list::begin()
+list_iterator list::begin()
 {
 return list_iterator(this->head,0);
 }
 
-list::list_iterator list::end()
+list_iterator list::end()
 {
 return list_iterator(nullptr,this->count);
 }

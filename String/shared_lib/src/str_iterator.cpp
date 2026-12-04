@@ -1,4 +1,5 @@
 #include<str.h>
+#include<str_iterator.h>
 str_iterator::str_iterator()                       // defualt constructor
 {
 this->_ptr=nullptr;
@@ -17,13 +18,12 @@ return this->_ptr[index];
 }
 void str_iterator::operator++()             // Post Increament operator overloading
 {
-if(this->_ptr->size()>this->index)++this->index;
-
+this->index++;
 }
 
 void str_iterator::operator++(int)          // Prefix Increament operator overloading
 {
-if((this->_ptr)->size()>this->index)this->index;
+++this->index;
 }
 
 bool str_iterator::operator==(str_iterator &other)

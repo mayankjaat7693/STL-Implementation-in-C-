@@ -2,44 +2,15 @@
 #define __MYFORWARDLIST__
 #include<iostream>
 #include<cstdint>
+#include<forwardlist_node.h>
+#include<forwardlist_iterator.h>
 using namespace std;
+class list_node;
+class list_iterator;
 class list
 {
 private :
-class list_node
-{
-private :
-int *element;
-list_node *pre;
-list_node *next;
-public:
-list_node();
-list_node(int element);
-friend class list_iterator;
-friend class list;
-};
 
-class list_iterator
-{
-private :
-list_node *_list;
-size_t index;
-public :
-// Constructors
-list_iterator(list_node *_list,size_t index);
-
-// Access operators
-int& operator*();
-int& operator->();
-
-// Increament/Decreament operators
-void operator++();
-void operator++(int);
-// Compare Operators
-bool operator==(const list_iterator&other) const;
-bool operator!=(const list_iterator&other) const;
-friend class list;
-};
 int faltu;
 size_t count;
 list_node *head;

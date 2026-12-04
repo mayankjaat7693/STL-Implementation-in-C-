@@ -1,5 +1,6 @@
 #ifndef _VEC_
 #define _VEC_
+#include<vec_iterator.h>
 #include<cstring>
 #include<iostream>
 #include<cstdint>
@@ -70,24 +71,6 @@ bool operator!=(const vec&other);
 void swap(vec&other1 ,vec&other2);
 void copy(vec&other);
 void erase(size_t index);
-};
-
-class vec_iterator
-{
-vec *_vec;
-size_t index;
-public :
-vec_iterator();                          // Defualt Constructor
-vec_iterator(vec* _vec,size_t index);    // Parameterized Constructor
-int& operator*();                        // Element Access Operator
-int& operator->();                       // Element Access Operator
-void operator++();                       // prefix increament
-void operator++(int);                    // Postfix increament
-void operator--();                       // Prefix decreament
-void operator--(int);                    // Postfix decreament
-bool operator!=(vec_iterator &other);    
-bool operator==(vec_iterator &other);
-
 };
 
 #endif

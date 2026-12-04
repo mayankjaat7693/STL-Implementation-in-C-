@@ -98,22 +98,4 @@ str& operator<<(const char *ptr);
 str& operator<<(const str&other);
 str& operator<<(char ch);
 };
-
-class str_iterator
-{
-private :
-str* _ptr;
-size_t index;
-public :
-str_iterator();                       // defualt constructor
-str_iterator(str *_ptr,int index); // parameterized constructor
-str& operator*();              // Access operator
-void operator++();             // Post Increament operator overloading
-void operator++(int);          // Prefix Increament operator overloading
-bool operator==(str_iterator &other);
-bool operator!=(str_iterator &other);
-};
-
-ostream& operator<<(ostream& jj,str&mm);
-
 #endif
